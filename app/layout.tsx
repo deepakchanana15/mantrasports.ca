@@ -19,7 +19,7 @@ const oswald = Oswald({
   variable: '--font-oswald',
 })
 
-const GOOGLE_ANALYTICS_ID = 'G-CKWFTTZ7NG'
+const GOOGLE_TAG_MANAGER_ID = 'GTM-W2VW4LXH'
 
 // ── Default Metadata ───────────────────────────────────────────────────────
 export const metadata: Metadata = {
@@ -83,14 +83,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
+          src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_MANAGER_ID}`}
           strategy="afterInteractive"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-tag-manager" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GOOGLE_ANALYTICS_ID}');`}
+gtag('js', new Date());`}
         </Script>
         {/*
           Only apply dark class if user explicitly chose dark.
