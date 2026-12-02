@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Oswald } from 'next/font/google'
+import Script from 'next/script'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { SITE_CONFIG } from '@/lib/config/site'
 import '@/styles/globals.css'
@@ -17,6 +18,8 @@ const oswald = Oswald({
   display: 'swap',
   variable: '--font-oswald',
 })
+
+const GOOGLE_ANALYTICS_ID = 'G-CKWFTTZ7NG'
 
 // ── Default Metadata ───────────────────────────────────────────────────────
 export const metadata: Metadata = {
@@ -79,6 +82,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GOOGLE_ANALYTICS_ID}');`}
+        </Script>
         {/*
           Only apply dark class if user explicitly chose dark.
           Default is always light — no flash of dark theme.
